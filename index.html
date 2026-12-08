@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaLive — Local Live English Subtitles for Windows | ALLIET Software Labs</title>
+  <meta name="description" content="Download LinguaLive for Windows. 100% local, offline, private live English captions for microphone and system audio. Open-source MIT software by ALLIET Software Labs.">
+  <meta name="theme-color" content="#FAF9F5">
+
+  <meta property="og:title" content="LinguaLive — Live, Local, Private English Subtitles">
+  <meta property="og:description" content="Real-time English captions on Windows from your mic or system audio. Zero cloud uploads, zero accounts. Open-source by ALLIET Software Labs.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="assets/lingualive.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/lingualive-icon.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/lingualive-icon.jpg" alt="LinguaLive icon" width="32" height="32">
+        <span>LinguaLive</span>
+        <span class="brand-tag" id="nav-version">v0.1.0 · MIT</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#download">Download</a>
+        <a href="#features">Capabilities</a>
+        <a href="#specs">Requirements</a>
+        <a href="#models">Models</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="https://github.com/ALLIET-Software-Labs/lingualive" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="#download">Download .exe</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill pill-teal">100% On-Device · Offline</span>
+            <span class="pill pill-cobalt">Windows 10 / 11 (64-bit)</span>
+            <span class="pill">Open Source · MIT</span>
+          </div>
+
+          <h1>Live English subtitles, <span class="accent-word">without the cloud.</span></h1>
+
+          <p class="hero-lead">
+            LinguaLive listens to your microphone, system audio, or both—and streams clean English captions on an always-on-top bar while the speaker is still talking. No account, no uploads, no saved transcripts.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-cobalt" id="hero-gpu-btn" href="https://github.com/ALLIET-Software-Labs/lingualive/releases/download/v0.1.0/LinguaLive-Setup-GPU.exe">
+              Download for Windows (GPU + CPU) <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-outline" href="#download">
+              Compare CPU vs GPU (.exe)
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span><i class="dot"></i> Global shortcut <code class="mono">Ctrl+Shift+L</code></span>
+            <span><i class="dot"></i> Powered by Whisper &amp; CTranslate2</span>
+            <span><i class="dot"></i> By <a href="https://alliet.company/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">ALLIET Software Labs</a></span>
+          </div>
+        </div>
+
+        <!-- Interactive Floating Caption Bar Simulator -->
+        <div class="demo-shell" aria-label="Interactive live caption bar preview">
+          <div class="demo-topbar">
+            <div class="demo-title">
+              <span class="live-indicator"></span>
+              <span>LIVE OVERLAY PREVIEW</span>
+            </div>
+            <span class="mono" style="font-size: 11px; color: var(--text-muted);" id="demo-source-label">System Audio · WASAPI</span>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Sample spoken languages">
+            <button class="demo-tab active" type="button" data-sample="hi">Hindi → EN</button>
+            <button class="demo-tab" type="button" data-sample="ta">Tamil → EN</button>
+            <button class="demo-tab" type="button" data-sample="es">Spanish → EN</button>
+            <button class="demo-tab" type="button" data-sample="en">English → EN</button>
+          </div>
+
+          <div class="caption-stage">
+            <div class="stage-context">
+              <span id="demo-heard">Speaking: Hindi (auto-detected)</span>
+              <span id="demo-preset">Medium · GPU</span>
+            </div>
+
+            <div class="overlay-bar" id="overlay-bar">
+              <div class="overlay-bar-head">
+                <div class="overlay-head-left">
+                  <span class="overlay-lang-badge" id="overlay-lang">HI → EN</span>
+                  <div class="eq-bars streaming" id="eq-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <span>2-line rolling bar · Ctrl+Shift+L</span>
+              </div>
+              <div class="overlay-lines" id="overlay-lines">
+                <div class="overlay-line-committed" id="line-1">We are reviewing the architecture changes before</div>
+                <div class="overlay-line-live"><span id="line-2">deploying the update to production tonight.</span><span class="stream-caret" id="stream-caret" aria-hidden="true"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <div class="swatch-group" aria-label="Caption color preset">
+              <span>Text color:</span>
+              <button class="swatch active" type="button" data-color="#ffffff" style="background:#ffffff;" title="White"></button>
+              <button class="swatch" type="button" data-color="#f6f1e7" style="background:#f6f1e7;" title="Cream"></button>
+              <button class="swatch" type="button" data-color="#ffe14a" style="background:#ffe14a;" title="Yellow"></button>
+              <button class="swatch" type="button" data-color="#7dcea0" style="background:#7dcea0;" title="Green"></button>
+            </div>
+            <button class="demo-tab" type="button" id="replay-demo">Replay live stream</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics Strip -->
+    <section class="metrics-strip" aria-label="Key product facts">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-val">0 bytes</div>
+          <div class="metric-label">Audio or captions sent to any server</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">~0.5 s</div>
+          <div class="metric-label">Live phrase cadence on CUDA GPU</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">99+</div>
+          <div class="metric-label">Languages translated into English</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">MIT</div>
+          <div class="metric-label">Free, open-source, no sign-in required</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows Downloads -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Windows Installers · <span id="release-version-label">v0.1.0</span></div>
+          <h2 class="section-title">Download LinguaLive for Windows</h2>
+          <p class="section-desc">
+            Per-user Windows installers—no administrator password required. Both run the exact same app; the GPU installer simply bundles NVIDIA CUDA 12 libraries so you don't install CUDA Toolkit manually.
+          </p>
+        </div>
+
+        <!-- Smart Hardware Selector -->
+        <div class="selector-bar">
+          <div class="selector-prompt">
+            Which `.exe` should I pick?
+            <small>Select your hardware to highlight the best match.</small>
+          </div>
+          <div class="selector-pills" role="group" aria-label="Hardware selector">
+            <button class="choice-btn active" type="button" data-choice="gpu">I have an NVIDIA GPU</button>
+            <button class="choice-btn" type="button" data-choice="cpu">No NVIDIA GPU / Small download</button>
+            <button class="choice-btn" type="button" data-choice="unsure">Not sure</button>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <!-- GPU Card -->
+          <article class="download-card recommended" id="card-gpu">
+            <div>
+              <div class="card-top-row">
+                <span class="card-tag card-tag-gpu">GPU + CPU Auto-Fallback</span>
+                <span class="rec-badge">Recommended</span>
+                <span class="size-pill">1,017 MB (.exe)</span>
+              </div>
+              <h3>LinguaLive-Setup-GPU.exe</h3>
+              <p class="card-copy">
+                Universal installer. Automatically uses your NVIDIA GPU for fast ~0.5s live captions and falls back to CPU if no GPU is found or VRAM runs low.
+              </p>
+              <ul class="spec-list">
+                <li><span class="check-icon">✓</span><span>Bundles CUDA 12 (<code class="mono">cuBLAS</code> + <code class="mono">cuDNN 9</code>) — zero extra toolkit setup</span></li>
+                <li><span class="check-icon">✓</span><span>Smooth real-time speed on <strong>Medium</strong> &amp; <strong>High</strong> with a 6 GB+ NVIDIA GPU</span></li>
+                <li><span class="check-icon">✓</span><span>Auto-switches to CPU seamlessly if GPU is unavailable</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-cobalt" id="btn-dl-gpu" href="https://github.com/ALLIET-Software-Labs/lingualive/releases/download/v0.1.0/LinguaLive-Setup-GPU.exe">
+                Download GPU Installer (~1.0 GB) <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <div class="checksum-box">
+                <span class="checksum-text" title="SHA-256 checksum">SHA-256: E6E9C4091340EFD4DA1972CF868856A391AF552226F3975406D240BBA1D6DF64</span>
+                <button class="copy-btn" type="button" data-copy="E6E9C4091340EFD4DA1972CF868856A391AF552226F3975406D240BBA1D6DF64">Copy</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CPU Card -->
+          <article class="download-card" id="card-cpu">
+            <div>
+              <div class="card-top-row">
+                <span class="card-tag card-tag-cpu">Lightweight CPU Build</span>
+                <span class="rec-badge">Recommended</span>
+                <span class="size-pill">89.6 MB (.exe)</span>
+              </div>
+              <h3>LinguaLive-Setup-CPU.exe</h3>
+              <p class="card-copy">
+                11× smaller download for laptops and desktops without an NVIDIA GPU. Excludes the ~2 GB of NVIDIA libraries and runs inference directly on your processor.
+              </p>
+              <ul class="spec-list">
+                <li><span class="check-icon">✓</span><span>Tiny 89.6 MB download (~335 MB installed on disk)</span></li>
+                <li><span class="check-icon">✓</span><span>Works on Intel &amp; AMD 64-bit CPUs (4 GB+ RAM with Low preset)</span></li>
+                <li><span class="check-icon">✓</span><span>Best paired with the <strong>Low</strong> (<code class="mono">small</code>) model for light CPU usage</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" id="btn-dl-cpu" href="https://github.com/ALLIET-Software-Labs/lingualive/releases/download/v0.1.0/LinguaLive-Setup-CPU.exe">
+                Download CPU Installer (89.6 MB) <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <div class="checksum-box">
+                <span class="checksum-text" title="SHA-256 checksum">SHA-256: 1E6D99689734983E03A7EE7540C6D8575E52CB68B731D03824E14A44CF7A5708</span>
+                <button class="copy-btn" type="button" data-copy="1E6D99689734983E03A7EE7540C6D8575E52CB68B731D03824E14A44CF7A5708">Copy</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout-banner">
+          <strong>SmartScreen notice:</strong>
+          <span>Because these open-source installers are not yet code-signed, Windows SmartScreen may show a warning on first run. Click <strong>More info</strong> → <strong>Run anyway</strong> (or verify the SHA-256 hash above).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Built for Live Clarity</div>
+          <h2 class="section-title">Designed to stay out of your way</h2>
+          <p class="section-desc">
+            Every design choice in LinguaLive favors low latency, readable subtitles, and strict local privacy.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>System Audio + Mic Mix</h3>
+            <p>Captures Windows WASAPI speaker loopback (no Stereo Mix needed), your microphone, or both blended cleanly into 16 kHz mono.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Floating Two-Line Bar</h3>
+            <p>Always-on-top overlay that never steals focus. Drag to position, resize edges, and enable click-through when watching videos or calls.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Stable Rolling Words</h3>
+            <p>Committed words stay put without jarring rewrites. Repeated loops and phantom Whisper outros like “thanks for watching” are filtered out.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">04</div>
+            <h3>Global Hotkey &amp; Tray</h3>
+            <p>Toggle live listening from any fullscreen app or browser tab using <code class="mono">Ctrl+Shift+L</code>. Lives quietly in the Windows tray.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">05</div>
+            <h3>Offline After First Model</h3>
+            <p>Download Low, Medium, or High once from Hugging Face inside Settings—telemetry is disabled and no internet is needed afterward.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">06</div>
+            <h3>Zero Transcript Storage</h3>
+            <p>Spoken words stay strictly in memory while listening is active. Logs store timings and errors only—never your conversations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Requirements & Model Presets -->
+    <section class="section" id="specs">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Hardware &amp; Models</div>
+          <h2 class="section-title">System requirements &amp; model presets</h2>
+          <p class="section-desc">
+            Speech models are downloaded inside the app on first launch so the installer stays flexible across hardware tiers.
+          </p>
+        </div>
+
+        <div class="specs-layout">
+          <div class="spec-panel">
+            <h3>Minimum <span class="pill">CPU Build + Low</span></h3>
+            <dl class="spec-rows">
+              <div class="spec-row"><dt>Operating System</dt><dd>Windows 10+ (64-bit / x64)</dd></div>
+              <div class="spec-row"><dt>Processor</dt><dd>64-bit Multi-Core CPU (4+ threads)</dd></div>
+              <div class="spec-row"><dt>System RAM</dt><dd>4 GB (Low) · 8 GB (Medium/High)</dd></div>
+              <div class="spec-row"><dt>Graphics Card</dt><dd>Not required (CPU mode)</dd></div>
+              <div class="spec-row"><dt>Free Disk Space</dt><dd>~1.5 GB (app + Low model)</dd></div>
+            </dl>
+          </div>
+
+          <div class="spec-panel" style="border-color: var(--cobalt-border);">
+            <h3>Recommended <span class="pill pill-cobalt">GPU Build + Medium/High</span></h3>
+            <dl class="spec-rows">
+              <div class="spec-row"><dt>Operating System</dt><dd>Windows 10 / 11 (64-bit / x64)</dd></div>
+              <div class="spec-row"><dt>Graphics Card</dt><dd>NVIDIA GPU with 6 GB+ VRAM (CUDA 12 driver)</dd></div>
+              <div class="spec-row"><dt>System RAM</dt><dd>16 GB</dd></div>
+              <div class="spec-row"><dt>Free Disk Space</dt><dd>~4–5 GB (GPU build + model)</dd></div>
+              <div class="spec-row"><dt>Smaller GPUs (2–4 GB)</dt><dd>Supported via Low preset</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="models">
+          <table>
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Whisper Model</th>
+                <th>Model Download</th>
+                <th>Compute (GPU / CPU)</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Low</strong></td>
+                <td><code class="mono">small</code></td>
+                <td>~500 MB</td>
+                <td><code class="mono">int8_float16</code> / <code class="mono">int8</code></td>
+                <td>Lightest and fastest. Good for clear speech &amp; CPU-only laptops.</td>
+              </tr>
+              <tr>
+                <td><strong>Medium</strong> <span class="pill pill-cobalt" style="padding:2px 8px; font-size:11px;">Default</span></td>
+                <td><code class="mono">medium</code></td>
+                <td>~1.5 GB</td>
+                <td><code class="mono">int8_float16</code> / <code class="mono">int8</code></td>
+                <td>Recommended balance across Indian &amp; global languages on a 6 GB GPU.</td>
+              </tr>
+              <tr>
+                <td><strong>High</strong></td>
+                <td><code class="mono">large-v3-turbo</code></td>
+                <td>~1.6 GB</td>
+                <td><code class="mono">float16</code> / <code class="mono">int8_float16</code></td>
+                <td>Highest live translation accuracy. Pin the spoken language if auto-detect misses.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Setup -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Quick Start</div>
+          <h2 class="section-title">Up and captioning in under two minutes</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 01</div>
+            <h3>Install the .exe</h3>
+            <p>Run the GPU or CPU setup. No admin prompt needed; shortcuts are added automatically.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 02</div>
+            <h3>Download a model</h3>
+            <p>Open <strong>Models</strong> on first launch and fetch Low, Medium, or High once.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 03</div>
+            <h3>Pick audio source</h3>
+            <p>Choose Microphone, System audio (browser/videos/calls), or Both.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 04</div>
+            <h3>Press Ctrl+Shift+L</h3>
+            <p>Toggle live captions from any window. Drag or resize the floating bar anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Questions</div>
+          <h2 class="section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>Does the GPU installer work if my PC has no NVIDIA GPU?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>Yes. LinguaLive runs with <strong>Processing: Auto</strong> by default—the GPU build checks for CUDA at startup and seamlessly falls back to CPU if no NVIDIA GPU is present. The separate CPU installer just saves you ~900 MB of download size.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Do I need to install Python or CUDA Toolkit separately?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>No. Both Windows installers bundle Python 3.11 and all required audio/UI libraries, and the GPU installer bundles NVIDIA CUDA 12 (<code class="mono">cuBLAS</code> + <code class="mono">cuDNN 9</code>) DLLs directly. You only need an up-to-date NVIDIA display driver for GPU acceleration.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Why are Indian or non-English languages sometimes inaccurate on Auto?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>Whisper auto-detects language from a very short ~1 second live slice, which can confuse closely related languages. Open Settings and pin the spoken language (e.g., Hindi, Tamil, Telugu, Spanish) and use <strong>Medium</strong> or <strong>High</strong> for noticeably cleaner translation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Can I save or export transcripts?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>No—by design. LinguaLive never writes captions or audio to disk so meetings, calls, and private audio stay ephemeral.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALLIET Software Labs Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="https://alliet.company/" target="_blank" rel="noopener noreferrer">ALLIET Software Labs</a>
+          <p class="footer-copy">
+            An independent engineering and product studio in Hyderabad, India, building AI systems, web products, and local-first open-source software.
+          </p>
+          <a class="mono" href="mailto:contact@alliet.company" style="font-size: 0.88rem; color: #FFFFFF; text-decoration: underline;">contact@alliet.company</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>LinguaLive</h4>
+          <ul>
+            <li><a href="#download">Windows Downloads</a></li>
+            <li><a href="https://github.com/ALLIET-Software-Labs/lingualive/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="https://github.com/ALLIET-Software-Labs/lingualive" target="_blank" rel="noopener noreferrer">Source Code (MIT)</a></li>
+            <li><a href="#specs">System Requirements</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ALLIET Studio</h4>
+          <ul>
+            <li><a href="https://alliet.company/" target="_blank" rel="noopener noreferrer">alliet.company</a></li>
+            <li><a href="https://alliet.company/products" target="_blank" rel="noopener noreferrer">Products</a></li>
+            <li><a href="https://alliet.company/work" target="_blank" rel="noopener noreferrer">Work</a></li>
+            <li><a href="https://alliet.company/contact" target="_blank" rel="noopener noreferrer">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://github.com/ALLIET-Software-Labs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://x.com/allietlabs" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://www.linkedin.com/company/alliet-software-labs" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/allietsoftwarelabs/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.facebook.com/people/Alliet-Software-Labs/61595647765690/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ALLIET Software Labs · Hyderabad, India</span>
+        <span>LinguaLive is open-source under the MIT License</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
